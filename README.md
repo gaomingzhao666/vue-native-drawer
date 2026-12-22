@@ -266,8 +266,11 @@ With `prefers-reduced-motion`, the drawer moves without animation.
 
 ## Browser support
 
-Chrome and Edge 123+, Safari 17.5+ and Firefox 120+ (the styles use `light-dark()`). Add
-`viewport-fit=cover` to your viewport meta tag to get safe area insets. On Android,
+Chrome and Edge 110+, Safari 16.0+ and Firefox 115+. The default colors use `light-dark()` and
+fall back to similar colors in browsers without it (before Chrome and Edge 123, Safari 17.5 and
+Firefox 120).
+
+Add `viewport-fit=cover` to your viewport meta tag to get safe area insets. On Android,
 `interactive-widget=resizes-content` in the same tag resizes the drawer above the on-screen
 keyboard.
 

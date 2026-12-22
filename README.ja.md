@@ -236,7 +236,9 @@ createApp(App).mount('#app')
 
 ## ブラウザサポート
 
-Chrome / Edge 123+、Safari 17.5+、Firefox 120+（スタイルで `light-dark()` を使用）。セーフエリアのインセットを正しく反映させるには、viewport meta タグに `viewport-fit=cover` を追加してください。Android では、同じタグに `interactive-widget=resizes-content` を指定することで、オンスクリーンキーボード表示時にドロワーがキーボードの上にリサイズされます。
+Chrome / Edge 110+、Safari 16.0+、Firefox 115+。デフォルトの色には `light-dark()` を使用し、未対応のブラウザ（Chrome / Edge 123、Safari 17.5、Firefox 120 より前）では近い色にフォールバックします。
+
+セーフエリアのインセットを正しく反映させるには、viewport meta タグに `viewport-fit=cover` を追加してください。Android では、同じタグに `interactive-widget=resizes-content` を指定することで、オンスクリーンキーボード表示時にドロワーがキーボードの上にリサイズされます。
 
 ## 開発
 
