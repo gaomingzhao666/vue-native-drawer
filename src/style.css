@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  background: var(--vnd-background, light-dark(#fff, #1c1c1e));
+  background: var(--vnd-background, Canvas);
   color: var(--vnd-color, inherit);
   box-shadow: var(--vnd-shadow, 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 0 24px rgb(0 0 0 / 0.12));
   outline: none;
@@ -179,7 +179,7 @@
   width: 2.25rem;
   height: 0.3125rem;
   border-radius: 999px;
-  background: var(--vnd-handle-color, light-dark(rgb(60 60 67 / 0.3), rgb(235 235 245 / 0.3)));
+  background: var(--vnd-handle-color, rgb(142 142 147 / 0.5));
 }
 
 .vnd-drawer[data-direction='top'] > .vnd-handle {
@@ -229,7 +229,7 @@
 
 .vnd-description {
   margin: 0.25rem 0 0;
-  color: var(--vnd-muted-color, light-dark(rgb(60 60 67 / 0.6), rgb(235 235 245 / 0.6)));
+  color: var(--vnd-muted-color, rgb(142 142 147));
   font-size: 0.9375rem;
   line-height: 1.4;
 }
@@ -266,4 +266,34 @@
 html[data-vnd-scaled],
 html[data-vnd-scaled] body {
   background-color: var(--vnd-backdrop-color, #000);
+}
+
+/*
+ * Theme colors.
+ *
+ * The rules above hold fallbacks for browsers without `light-dark()`: a system color that follows
+ * `color-scheme` as well, and grays that suit both schemes. They cannot be a declaration right
+ * before the `light-dark()` one, because an unsupported value inside `var()` is only found out
+ * after the cascade and leaves the property unset (a transparent drawer).
+ */
+
+/* `Canvas` ignores `color-scheme` in iOS 16.0 to 16.3, this one does not. */
+@supports (color: -apple-system-secondary-grouped-background) {
+  .vnd-drawer {
+    background: var(--vnd-background, -apple-system-secondary-grouped-background);
+  }
+}
+
+@supports (color: light-dark(#fff, #000)) {
+  .vnd-drawer {
+    background: var(--vnd-background, light-dark(#fff, #1c1c1e));
+  }
+
+  .vnd-handle::before {
+    background: var(--vnd-handle-color, light-dark(rgb(60 60 67 / 0.3), rgb(235 235 245 / 0.3)));
+  }
+
+  .vnd-description {
+    color: var(--vnd-muted-color, light-dark(rgb(60 60 67 / 0.6), rgb(235 235 245 / 0.6)));
+  }
 }

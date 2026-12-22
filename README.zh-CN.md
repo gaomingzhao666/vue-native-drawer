@@ -236,7 +236,9 @@ createApp(App).mount('#app')
 
 ## 浏览器兼容性
 
-支持 Chrome / Edge 123+、Safari 17.5+ 和 Firefox 120+（样式中使用了 `light-dark()` 特性）。在你的 viewport meta 标签中添加 `viewport-fit=cover` 可以正确适配设备的安全区域（Safe Area Insets）。在 Android 设备上，在同一 meta 标签中加入 `interactive-widget=resizes-content` 可使抽屉在呼出虚拟键盘时自动向上调整尺寸。
+支持 Chrome / Edge 110+、Safari 16.0+ 和 Firefox 115+。默认颜色使用 `light-dark()`，在不支持该特性的浏览器（Chrome / Edge 123、Safari 17.5、Firefox 120 之前的版本）中会回退到相近的颜色。
+
+在你的 viewport meta 标签中添加 `viewport-fit=cover` 可以正确适配设备的安全区域（Safe Area Insets）。在 Android 设备上，在同一 meta 标签中加入 `interactive-widget=resizes-content` 可使抽屉在呼出虚拟键盘时自动向上调整尺寸。
 
 ## 本地开发
 
